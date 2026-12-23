@@ -1,0 +1,33 @@
+{
+  "name": "get_booking",
+  "description": "Call this as soon as the caller has given a complete 6-character PNR and a last name, in one message or separately. It verifies the booking and returns the flight and its status. Never use a guessed, partial or example PNR, or only a first name. First 'not found': ask them to repeat both, then call this again at once with what they say. Second 'not found': never call it again and never ask again, say the transfer line and end the call. A different booking starts fresh.",
+  "pre_call_message": "Thank you. One moment while I pull up your booking.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "The PNR the caller said: exactly 6 capital English letters and digits, no spaces. Only characters the caller actually said."
+      },
+      "last_name": {
+        "type": "string",
+        "description": "Last name only, one word, in English letters. From a full name such as 'first last', send only the last word. Never include the first name, never guess it, never use Devanagari."
+      }
+    },
+    "required": [
+      "pnr",
+      "last_name"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pnr": "%(pnr)s",
+      "last_name": "%(last_name)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+    "api_token": "Bearer YOUR_CLASS_KEY",
+    "headers": {}
+  }
+}

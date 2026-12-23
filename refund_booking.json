@@ -1,0 +1,27 @@
+{
+  "name": "refund_booking",
+  "description": "Call this only when the caller has declined ALL available flights AND then said a clear yes to your separate question about a full refund. Declining the flights is not a yes to a refund. Never call it if rebook_flight has succeeded in this call.",
+  "pre_call_message": "Understood. I am raising your refund now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Same PNR that succeeded in get_booking."
+      }
+    },
+    "required": [
+      "pnr"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/refund",
+    "api_token": "Bearer YOUR_CLASS_KEY",
+    "headers": {}
+  }
+}
